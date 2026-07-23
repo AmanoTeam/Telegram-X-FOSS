@@ -16,6 +16,7 @@
 #include <libyuv.h>
 #include <android/bitmap.h>
 #include <atomic>
+#include <cerrno>
 #include <cstdint>
 #include <limits>
 #include <string>
@@ -316,6 +317,25 @@ extern "C" void tgx_ff_free (void *block) {
     header.memory->used -= header.size;
     header.memory->release();
   }
+}
+
+extern "C" void *tgx_ff_memalign (size_t align, size_t size) {
+  if (align > FFMPEG_ALIGNMENT) {
+    return nullptr;
+  }
+  return tgx_ff_malloc(size);
+}
+
+extern "C" int tgx_ff_posix_memalign (void **ptr, size_t align, size_t size) {
+  if (align > FFMPEG_ALIGNMENT) {
+    return EINVAL;
+  }
+  void *block = tgx_ff_malloc(size);
+  if (block == nullptr) {
+    return ENOMEM;
+  }
+  *ptr = block;
+  return 0;
 }
 
 extern "C" int __real_vp9_alloc_context_buffers (void *common, int width, int height);

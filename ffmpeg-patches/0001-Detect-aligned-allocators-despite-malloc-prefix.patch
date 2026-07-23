@@ -1,0 +1,15 @@
+diff --git a/configure b/configure
+index 63164fa54a..3e741b54ff 100755
+--- a/configure
++++ b/configure
+@@ -6961,8 +6961,8 @@ if test -n "$custom_allocator"; then
+ fi
+ 
+ check_func_headers malloc.h _aligned_malloc     && enable aligned_malloc
+-check_func  ${malloc_prefix}memalign            && enable memalign
+-check_func  ${malloc_prefix}posix_memalign      && enable posix_memalign
++check_func  memalign                            && enable memalign
++check_func  posix_memalign                      && enable posix_memalign
+ 
+ check_func  access
+ check_func_headers stdlib.h arc4random_buf

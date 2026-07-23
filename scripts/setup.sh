@@ -14,6 +14,11 @@ if [[ -f local.properties ]]; then
   echo -e "${STYLE_INFO}local.properties already exists.${STYLE_END}"
 fi
 
+# == Setup thirdparty libraries ==
+
+# Patch ffmpeg: detect the libc aligned allocators despite --malloc-prefix, which FFmpeg master requires for asm
+patch-ffmpeg-impl.sh
+
 # == Copy local.properties ===
 
 if [[ ! -f local.properties ]]; then
