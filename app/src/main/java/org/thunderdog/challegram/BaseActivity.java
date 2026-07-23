@@ -164,7 +164,6 @@ import me.vkryl.core.lambda.RunnableData;
 import me.vkryl.core.reference.ReferenceList;
 import me.vkryl.core.reference.ReferenceUtils;
 import nl.dionsegijn.konfetti.xml.KonfettiView;
-import tgx.app.RecaptchaProviderRegistry;
 import tgx.webproxy.WebProxyCarriers;
 
 @SuppressWarnings("deprecation")
@@ -480,8 +479,6 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     AppState.initApplication();
     WebProxyCarriers.deleteLeftProfilesAfterStart();
     AppState.ensureReady();
-
-    RecaptchaProviderRegistry.setApplication(this.getApplication());
 
     appUpdater = new AppUpdater(this);
     roundVideoController = new RoundVideoController(this);
