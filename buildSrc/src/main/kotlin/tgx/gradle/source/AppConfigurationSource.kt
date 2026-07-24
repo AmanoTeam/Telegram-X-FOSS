@@ -4,7 +4,6 @@ import ApplicationConfig
 import BuildVersions
 import PullRequest
 import org.gradle.api.file.RegularFileProperty
-import org.gradle.api.provider.Property
 import org.gradle.api.provider.ValueSource
 import org.gradle.api.provider.ValueSourceParameters
 import tgx.gradle.fatal
@@ -25,7 +24,6 @@ abstract class AppConfigurationSource : ValueSource<ApplicationConfig, AppConfig
     val version: RegularFileProperty
     val properties: RegularFileProperty
     val defaults: RegularFileProperty
-    val useLegacyFcmToken: Property<String>
   }
 
   override fun obtain(): ApplicationConfig {
@@ -89,11 +87,6 @@ abstract class AppConfigurationSource : ValueSource<ApplicationConfig, AppConfig
         isExperimentalBuild,
       isHuaweiBuild =
         applicationExtension == "hms",
-      googleServicesFile =
-        properties.getProperty("google_services.file", "").takeIf { it.isNotEmpty() },
-      useLegacyFcmToken =
-        (parameters.useLegacyFcmToken.orNull ?: properties.getProperty("fcm.use_legacy_token"))
-          ?.toBoolean() ?: false,
       forceOptimize =
         properties.getProperty("app.forceoptimize")?.toBoolean() ?: false,
       doNotObfuscate =
