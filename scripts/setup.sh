@@ -28,6 +28,9 @@ patch-webrtc-impl.sh
 # Prebuild td: generate Java TDLib API sources (host build via TD_BUILD_JAVA)
 build-td-impl.sh
 
+# Patch missing standard-library includes required by gcc (stricter than clang)
+patch-gcc-includes-impl.sh
+
 # == Copy local.properties ===
 
 if [[ ! -f local.properties ]]; then
