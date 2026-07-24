@@ -1271,7 +1271,6 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
   }
 
-  private boolean notificationsRequested;
   private static boolean localNetworkAccessChecked;
 
   private void showAnnoyingAlertsForCompliance (boolean fromAppResume) {
@@ -1283,16 +1282,17 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     tdlib.checkDeadlocks(() -> runOnUiThreadOptional(() -> {
       if (isFocused() && context.getActivityState() == UI.State.RESUMED) {
-        boolean needNotifications = fromAppResume || !notificationsRequested;
-        if (needNotifications && !notificationsRequested) {
-          notificationsRequested = true;
+        boolean requestedNotificationPermission = false;
+        if (fromAppResume && Settings.instance().needTutorial(Settings.TUTORIAL_NOTIFICATION_PERMISSION)) {
+          Settings.instance().markTutorialAsComplete(Settings.TUTORIAL_NOTIFICATION_PERMISSION);
+          requestedNotificationPermission = context().permissions().requestPostNotifications(granted -> {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && granted) {
+              tdlib.notifications().onNotificationPermissionGranted();
+            }
+            syncContacts(this::checkLocalNetworkAccess);
+          });
         }
-        if (needNotifications && !context().permissions().requestPostNotifications(granted -> {
-          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && granted) {
-            tdlib.notifications().onNotificationPermissionGranted();
-          }
-          syncContacts(this::checkLocalNetworkAccess);
-        })) {
+        if (!requestedNotificationPermission) {
           syncContacts(this::checkLocalNetworkAccess);
         }
       }
