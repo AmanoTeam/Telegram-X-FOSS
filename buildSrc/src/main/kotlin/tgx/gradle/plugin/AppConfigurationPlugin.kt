@@ -47,9 +47,6 @@ open class AppConfigurationPlugin : Plugin<Project> {
       parameters.defaults.set(
         project.isolated.rootProject.projectDirectory.file("local.properties.sample")
       )
-      parameters.useLegacyFcmToken.set(
-        project.providers.gradleProperty("fcm.use_legacy_token")
-      )
     })
 
     val useLegacyNdk = project.gradleFlag("useLegacyNdk")
