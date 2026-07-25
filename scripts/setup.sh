@@ -19,6 +19,15 @@ fi
 # Patch ffmpeg: detect the libc aligned allocators despite --malloc-prefix, which FFmpeg master requires for asm
 patch-ffmpeg-impl.sh
 
+# Patch td submodule: add TD_BUILD_JAVA / TD_JSON_JAVA options and Java JNI example build
+patch-td-impl.sh
+
+# Patch webrtc: use SSL_CIPHER_get_name, as LibreSSL lacks SSL_CIPHER_standard_name
+patch-webrtc-impl.sh
+
+# Prebuild td: generate Java TDLib API sources (host build via TD_BUILD_JAVA)
+build-td-impl.sh
+
 # == Copy local.properties ===
 
 if [[ ! -f local.properties ]]; then
