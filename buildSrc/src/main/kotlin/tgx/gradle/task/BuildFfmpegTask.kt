@@ -52,7 +52,6 @@ abstract class BuildFfmpegTask : BuildNativeLibraryTask() {
       "-fomit-frame-pointer",
       "-fstack-protector-strong",
       "-D_FORTIFY_SOURCE=2",
-      "-flto=full",
       "-fno-fast-math",
       "-ftree-vectorize",
       "-funroll-loops",
@@ -73,8 +72,7 @@ abstract class BuildFfmpegTask : BuildNativeLibraryTask() {
         libvpx.resolve("lib")
       ).toPosixPath()}",
       "-lvpx",
-      "-fPIC",
-      "-flto=full"
+      "-fPIC"
     )
     val clangLibs by lazy {
       listOf("lib64/clang", "lib/clang").mapNotNull { base ->
