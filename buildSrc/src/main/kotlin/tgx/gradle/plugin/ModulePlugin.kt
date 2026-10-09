@@ -148,7 +148,7 @@ open class ModulePlugin : Plugin<Project> {
                 externalNativeBuild.cmake.arguments(
                   "-DANDROID_PLATFORM=android-${selectedMinSdk}",
                   "-DANDROID_MIN_SDK_VERSION=${selectedMinSdk}",
-                  "-DANDROID_STL=c++_shared",
+                  "-DANDROID_STL=c++_static",
                   "-DTGX_BRANCH_PROTECTION=${if (variant.usesBranchProtection) "ON" else "OFF"}",
                   "-DTGX_FLAVOR=${variant.flavor}"
                 )
