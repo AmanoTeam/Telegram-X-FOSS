@@ -33,4 +33,8 @@ apply_patch \
     "${ROOT}/app/jni/tgvoip/third_party/webrtc" \
     "${ROOT}/app/jni/tgvoip/third_party/webrtc-patches/0001-Use-SSL_CIPHER_get_name-for-LibreSSL.patch"
 
+apply_patch \
+    "${ROOT}/app/jni/tgvoip/third_party/webrtc" \
+    "${ROOT}/app/jni/tgvoip/third_party/webrtc-patches/0002-Qualify-isfinite-with-std-namespace.patch"
+
 echo "webrtc patches applied successfully!"
